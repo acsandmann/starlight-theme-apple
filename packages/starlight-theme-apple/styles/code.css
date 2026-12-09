@@ -4,9 +4,10 @@
 }
 .expressive-code .frame.has-title:not(.is-terminal) .title,
 .expressive-code .frame.is-terminal .title {
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.008em;
 }
 .expressive-code pre {
   scrollbar-width: thin;
+  scrollbar-color: var(--apple-hairline-strong) transparent;
 }

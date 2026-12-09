@@ -11,25 +11,37 @@
   color-scheme: dark;
 
   /* Palette (dark appearance) */
-  --apple-background: #0d0d0f;
-  --apple-secondary-background: #1d1d1f;
-  --apple-code-background: #2c2c2e;
-  --apple-fill: #333336;
-  --apple-fill-secondary: #1d1d1f;
-  --apple-foreground: #e8e8ed;
-  --apple-secondary-foreground: #a1a1a6;
-  --apple-tertiary-foreground: #86868b;
-  --apple-hairline: #424245;
-  --apple-link: #2997ff;
-  --apple-focus: rgb(0 125 250 / 0.6);
+  --apple-background: #161618;
+  --apple-secondary-background: #1f1f23;
+  --apple-code-background: #1b1b1f;
+  --apple-fill: rgb(255 255 255 / 0.1);
+  --apple-fill-secondary: rgb(255 255 255 / 0.055);
+  --apple-foreground: #ededf2;
+  --apple-secondary-foreground: #9e9ea9;
+  --apple-tertiary-foreground: #747480;
+  --apple-hairline: rgb(255 255 255 / 0.09);
+  --apple-hairline-strong: rgb(255 255 255 / 0.16);
+  --apple-header-background: color-mix(
+    in srgb,
+    var(--apple-background) 80%,
+    transparent
+  );
+  --apple-sidebar-background: color-mix(
+    in srgb,
+    var(--apple-secondary-background) 55%,
+    var(--apple-background)
+  );
+  --apple-surface-elevated: #232328;
+  --apple-link: #4da3ff;
+  --apple-focus: rgb(77 163 255 / 0.42);
   --apple-button-background: #0071e3;
-  --apple-button-background-hover: #0077ed;
+  --apple-button-background-hover: #0a7ef0;
   --apple-button-foreground: #fff;
-  --apple-note: #a1a1a6;
-  --apple-tip: #30d158;
-  --apple-caution: #ffb340;
-  --apple-danger: #ff6961;
-  --apple-success: #30d158;
+  --apple-note: #9e9ea9;
+  --apple-tip: #4cd97b;
+  --apple-caution: #f2b45a;
+  --apple-danger: #ff7b72;
+  --apple-success: #4cd97b;
 
   /* Type */
   --apple-font-sans:
@@ -38,55 +50,56 @@
   --apple-font-mono:
     ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
-  --apple-text-lead: 1.3125rem;
+  --apple-text-lead: 1.25rem;
 
   /* Shape */
-  --apple-radius-sm: 0.375rem;
-  --apple-radius-panel: 0.9375rem;
-  --apple-radius-card: 1.125rem;
+  --apple-radius-sm: 0.4375rem;
+  --apple-radius-panel: 0.75rem;
+  --apple-radius-card: 1rem;
   --apple-transition-easing: cubic-bezier(0.25, 0.1, 0.25, 1);
   --apple-transition: 160ms var(--apple-transition-easing);
 
   /* Starlight: palette */
   --sl-color-white: var(--apple-foreground);
-  --sl-color-gray-1: #e8e8ed;
-  --sl-color-gray-2: #d2d2d7;
+  --sl-color-gray-1: #ededf2;
+  --sl-color-gray-2: #c8c8d2;
   --sl-color-gray-3: var(--apple-secondary-foreground);
   --sl-color-gray-4: var(--apple-tertiary-foreground);
   --sl-color-gray-5: var(--apple-hairline);
   --sl-color-gray-6: var(--apple-secondary-background);
-  --sl-color-gray-7: #111112;
+  --sl-color-gray-7: #19191c;
   --sl-color-black: var(--apple-background);
-  --sl-color-accent-low: #0b2a4a;
+  --sl-color-accent-low: #12263d;
   --sl-color-accent: var(--apple-link);
-  --sl-color-accent-high: #a9d3ff;
+  --sl-color-accent-high: #b3d8ff;
   --sl-color-text: var(--apple-foreground);
   --sl-color-text-accent: var(--apple-link);
   --sl-color-text-invert: #fff;
   --sl-color-bg: var(--apple-background);
-  --sl-color-bg-nav: var(--apple-background);
-  --sl-color-bg-sidebar: var(--apple-background);
-  --sl-color-bg-inline-code: transparent;
+  --sl-color-bg-nav: var(--apple-header-background);
+  --sl-color-bg-sidebar: var(--apple-sidebar-background);
+  --sl-color-bg-inline-code: var(--apple-fill-secondary);
   --sl-color-bg-accent: var(--apple-button-background);
   --sl-color-hairline: var(--apple-hairline);
   --sl-color-hairline-light: var(--apple-hairline);
   --sl-color-hairline-shade: var(--apple-hairline);
-  --sl-color-backdrop-overlay: rgb(0 0 0 / 0.5);
-  --sl-shadow-md: 0 4px 12px rgb(0 0 0 / 0.24);
-  --sl-shadow-lg: 0 16px 48px rgb(0 0 0 / 0.4);
+  --sl-color-backdrop-overlay: rgb(0 0 0 / 0.52);
+  --sl-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.22);
+  --sl-shadow-md: 0 2px 8px rgb(0 0 0 / 0.28), 0 8px 24px rgb(0 0 0 / 0.24);
+  --sl-shadow-lg: 0 4px 12px rgb(0 0 0 / 0.32), 0 20px 56px rgb(0 0 0 / 0.48);
 
   /* Starlight: type. Sizes follow Apple's documentation scale (17px body). */
   --sl-font: var(--apple-font-sans);
   --sl-font-mono: var(--apple-font-mono);
   --sl-text-body: 1.0625rem;
-  --sl-text-code: 0.875rem;
-  --sl-text-code-sm: 0.94em;
-  --sl-line-height: 1.4706;
-  --sl-line-height-headings: 1.125;
+  --sl-text-code: 0.84375rem;
+  --sl-text-code-sm: 0.875em;
+  --sl-line-height: 1.588;
+  --sl-line-height-headings: 1.16;
   --sl-text-h1: 2rem;
-  --sl-text-h2: 1.6875rem;
-  --sl-text-h3: 1.3125rem;
-  --sl-text-h4: 1.1875rem;
+  --sl-text-h2: 1.625rem;
+  --sl-text-h3: 1.25rem;
+  --sl-text-h4: 1.125rem;
   --sl-text-h5: 1.0625rem;
   --sl-text-h6: 1.0625rem;
 
@@ -100,7 +113,7 @@
   --sl-sidebar-pad-x: 0.75rem;
   --sl-content-width: 51.25rem;
   --sl-content-pad-x: 1.25rem;
-  --sl-content-gap-y: 1rem;
+  --sl-content-gap-y: 1.125rem;
   --sl-mobile-toc-height: 3rem;
 }
 
@@ -109,46 +122,61 @@
   color-scheme: light;
 
   --apple-background: #fff;
-  --apple-secondary-background: #f5f5f7;
-  --apple-code-background: #f5f5f7;
-  --apple-fill: #e8e8ed;
-  --apple-fill-secondary: #f5f5f7;
+  --apple-secondary-background: #f5f5f8;
+  --apple-code-background: #f7f7fa;
+  --apple-fill: rgb(0 0 0 / 0.065);
+  --apple-fill-secondary: rgb(0 0 0 / 0.038);
   --apple-foreground: #1d1d1f;
-  --apple-secondary-foreground: #6e6e73;
-  --apple-tertiary-foreground: #6e6e73;
-  --apple-hairline: #d2d2d7;
+  --apple-secondary-foreground: #5c5c66;
+  --apple-tertiary-foreground: #858590;
+  --apple-hairline: rgb(0 0 0 / 0.085);
+  --apple-hairline-strong: rgb(0 0 0 / 0.15);
+  --apple-header-background: color-mix(
+    in srgb,
+    var(--apple-background) 82%,
+    transparent
+  );
+  --apple-sidebar-background: color-mix(
+    in srgb,
+    var(--apple-secondary-background) 62%,
+    var(--apple-background)
+  );
+  --apple-surface-elevated: #fff;
   --apple-link: #0066cc;
-  --apple-focus: rgb(0 125 250 / 0.6);
-  --apple-note: #6e6e73;
-  --apple-tip: #1d7a32;
-  --apple-caution: #a35200;
-  --apple-danger: #d70015;
-  --apple-success: #1d7a32;
+  --apple-focus: rgb(0 113 227 / 0.36);
+  --apple-button-background: #0071e3;
+  --apple-button-background-hover: #0077ed;
+  --apple-note: #5c5c66;
+  --apple-tip: #1b7d3a;
+  --apple-caution: #9a5b00;
+  --apple-danger: #c92a2a;
+  --apple-success: #1b7d3a;
 
   --sl-color-gray-1: #1d1d1f;
-  --sl-color-gray-2: #424245;
-  --sl-color-gray-7: #fbfbfd;
-  --sl-color-accent-low: #e8f2fc;
-  --sl-color-accent-high: #004b99;
-  --sl-color-backdrop-overlay: rgb(0 0 0 / 0.24);
-  --sl-shadow-md: 0 4px 12px rgb(0 0 0 / 0.08);
-  --sl-shadow-lg: 0 16px 48px rgb(0 0 0 / 0.16);
+  --sl-color-gray-2: #42424a;
+  --sl-color-gray-7: #fafafc;
+  --sl-color-accent-low: #e9f3fd;
+  --sl-color-accent-high: #004c99;
+  --sl-color-backdrop-overlay: rgb(0 0 0 / 0.22);
+  --sl-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04);
+  --sl-shadow-md: 0 1px 3px rgb(0 0 0 / 0.05), 0 6px 20px rgb(0 0 0 / 0.06);
+  --sl-shadow-lg: 0 4px 12px rgb(0 0 0 / 0.06), 0 20px 48px rgb(0 0 0 / 0.12);
 }
 
 @media (min-width: 50rem) {
   :root {
-    --sl-nav-pad-x: 1.375rem;
-    --sl-content-pad-x: 2rem;
-    --sl-text-h1: 2.5rem;
-    --sl-text-h2: 2rem;
-    --sl-text-h3: 1.5rem;
-    --sl-text-h4: 1.3125rem;
+    --sl-nav-pad-x: 1.5rem;
+    --sl-content-pad-x: 2.25rem;
+    --sl-text-h1: 2.375rem;
+    --sl-text-h2: 1.75rem;
+    --sl-text-h3: 1.3125rem;
+    --sl-text-h4: 1.125rem;
   }
 }
 
 @media (min-width: 72rem) {
   :root {
-    --sl-content-pad-x: 3rem;
+    --sl-content-pad-x: 3.25rem;
     --sl-mobile-toc-height: 0rem;
   }
 }
