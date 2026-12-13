@@ -123,7 +123,7 @@ function xcodeTheme(name: string, type: "light" | "dark", p: Palette) {
 }
 
 export const xcodeLight = xcodeTheme("apple-xcode-light", "light", {
-  background: "#f7f7fa",
+  background: "#f5f5f7",
   foreground: "#1d1d1f",
   comment: "#6c7684",
   keyword: "#9e257c",
@@ -137,8 +137,8 @@ export const xcodeLight = xcodeTheme("apple-xcode-light", "light", {
 });
 
 export const xcodeDark = xcodeTheme("apple-xcode-dark", "dark", {
-  background: "#1b1b1f",
-  foreground: "#e8e8ee",
+  background: "#2c2c2e",
+  foreground: "#f5f5f7",
   comment: "#7d8590",
   keyword: "#f281b4",
   string: "#f08c7a",

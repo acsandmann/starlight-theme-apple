@@ -3,7 +3,7 @@
    ============================================================ */
 
 .content-panel:first-of-type {
-  padding-top: clamp(1.5rem, 4vw, 2.75rem);
+  padding-top: clamp(1.5rem, 4vw, 2rem);
   padding-bottom: 0;
 }
 .content-panel:first-of-type .sl-container > * + * {
@@ -18,7 +18,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.125rem 0;
-  margin: 0 0 1rem;
+  margin: 0 0 0.5rem;
   padding: 0;
   list-style: none;
   color: var(--apple-tertiary-foreground);
@@ -64,9 +64,20 @@
   overflow-wrap: break-word;
 }
 
+.sl-markdown-content > p {
+  max-width: 70ch;
+}
+
+:root:not([data-has-hero])
+  .sl-markdown-content
+  > :is(h2, .sl-heading-wrapper.level-h2) {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--apple-hairline);
+}
+
 /* The first paragraph of a page is its abstract, as on Apple’s symbol and article pages. */
 .sl-markdown-content > p:first-child:not(:where(.not-content *)) {
-  margin-bottom: 1.875rem;
+  margin-bottom: 1.25rem;
   color: var(--apple-secondary-foreground);
   font-size: clamp(1.0625rem, 0.96rem + 0.5vw, var(--apple-text-lead));
   line-height: 1.48;
@@ -116,12 +127,12 @@
 .sl-markdown-content
   :where(:not(h1, h2, h3, h4, h5, h6, .sl-heading-wrapper))
   + :where(.sl-heading-wrapper.level-h2, h2) {
-  margin-top: 3rem;
+  margin-top: 2rem;
 }
 .sl-markdown-content
   :where(:not(h1, h2, h3, h4, h5, h6, .sl-heading-wrapper))
   + :where(.sl-heading-wrapper.level-h3, h3) {
-  margin-top: 2.125rem;
+  margin-top: 1.625rem;
 }
 .sl-markdown-content
   :where(:not(h1, h2, h3, h4, h5, h6, .sl-heading-wrapper))
@@ -143,7 +154,12 @@
   /* Starlight's inline-flex link inflates the line box under tight heading line heights. */
   display: inline;
   color: var(--apple-tertiary-foreground);
-  opacity: 0.5;
+  opacity: 0;
+}
+.sl-markdown-content
+  .sl-heading-wrapper:is(:hover, :focus-within)
+  .sl-anchor-link {
+  opacity: 1;
 }
 .sl-markdown-content .sl-anchor-link:hover {
   color: var(--apple-link);
@@ -266,10 +282,12 @@
   letter-spacing: -0.008em;
 }
 .sl-markdown-content :is(th, td):not(:where(.not-content *)) {
-  padding: 0.75rem 1.25rem 0.75rem 0;
+  padding-block: 0.75rem;
+  padding-inline: 0.625rem 1rem;
   border-bottom: 1px solid var(--apple-hairline);
 }
 .sl-markdown-content th:not(:where(.not-content *)) {
+  background: var(--apple-fill-secondary);
   border-bottom-color: var(--apple-hairline-strong);
   color: var(--apple-secondary-foreground);
   font-size: 0.8125rem;
@@ -277,8 +295,8 @@
   letter-spacing: 0;
   vertical-align: bottom;
 }
-.sl-markdown-content :is(th, td):last-child:not(:where(.not-content *)) {
-  padding-inline-end: 0;
+.sl-markdown-content tbody tr:hover:not(:where(.not-content *)) {
+  background: color-mix(in srgb, var(--apple-link) 5%, transparent);
 }
 
 /* Disclosures: hairline-separated rows; consecutive disclosures share a rule. */

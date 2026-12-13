@@ -8,6 +8,8 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Starlight Theme Apple",
+      logo: { src: "./src/assets/book.svg" },
+      customCss: ["./src/home.css"],
       description:
         "An Apple Developer Documentation-inspired theme for Astro Starlight.",
       editLink: {

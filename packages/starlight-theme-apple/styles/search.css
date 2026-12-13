@@ -1,18 +1,14 @@
 /* Search field in the navigation bar. */
 @media (min-width: 50rem) {
   site-search > button[data-open-modal] {
-    width: clamp(10.5rem, 16vw, 14rem);
+    width: clamp(9rem, 40vw - 10rem, 30rem);
     min-height: 2rem;
     padding-inline: 0.625rem 0.375rem;
     border: 1px solid var(--apple-hairline);
     border-radius: 0.5rem;
-    background: var(--apple-fill-secondary);
-    color: var(--apple-tertiary-foreground);
+    background: var(--apple-code-background);
     font-size: 0.8125rem;
     letter-spacing: -0.008em;
-  }
-  :root[data-theme="light"] site-search > button[data-open-modal] {
-    background: var(--apple-fill-secondary);
   }
   site-search > button[data-open-modal]:hover {
     border-color: var(--apple-hairline-strong);

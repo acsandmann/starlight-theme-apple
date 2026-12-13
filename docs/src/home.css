@@ -1,0 +1,68 @@
+/* Give the demo's book mark a drafting grid, without styling consumer artwork. */
+.hero:has(.book-art) {
+  gap: 1rem;
+  padding-block-start: 0;
+}
+.hero > .hero-html:has(.book-art) {
+  order: -1;
+  width: min(100%, 12rem);
+}
+.book-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgb(42 144 255 / 25%), transparent);
+}
+.book-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  --line: color-mix(in srgb, var(--apple-link) 28%, transparent);
+  background:
+    radial-gradient(
+      circle,
+      transparent 55%,
+      var(--line) 55% 55.3%,
+      transparent 55.6%
+    ),
+    linear-gradient(var(--line) 1px, transparent 1px) center / 12.5% 12.5%,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) center / 12.5%
+      12.5%;
+  mask-image: radial-gradient(closest-side, black 60%, transparent);
+}
+.book-art::after {
+  content: "";
+  background: url("./assets/book.svg") center / contain no-repeat;
+  width: 58%;
+  aspect-ratio: 1;
+  transform: rotate(10deg);
+  filter: drop-shadow(0 1rem 1rem rgb(0 60 170 / 24%));
+}
+@media (min-width: 52rem) {
+  .hero:has(.book-art) {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 0;
+    padding-block: 1rem;
+  }
+  .hero > .hero-html:has(.book-art) {
+    order: 1;
+    width: 100%;
+  }
+  .hero:has(.book-art) :is(.stack, .copy) {
+    align-items: start;
+    text-align: start;
+  }
+  .hero:has(.book-art) .actions {
+    justify-content: start;
+  }
+  .hero:has(.book-art) h1 {
+    font-size: clamp(2.75rem, 5vw, 3.5rem);
+  }
+  .hero:has(.book-art) .tagline {
+    font-size: 1.3125rem;
+  }
+}

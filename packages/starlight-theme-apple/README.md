@@ -1,6 +1,6 @@
 # `starlight-theme-apple`
 
-An [Astro Starlight](https://starlight.astro.build) theme modeled on Apple’s developer documentation: system typography on Apple’s documentation scale, a quiet navigator, breadcrumbs, a hairline “On this page” rail, Xcode-colored code, and components for dense API and configuration references. Light and dark appearances are both included.
+An [Astro Starlight](https://starlight.astro.build) theme modeled on Apple’s developer documentation: system typography on Apple’s documentation scale, a quiet navigator, breadcrumbs, a compact “On this page” panel, Xcode-colored code, and components for dense API and configuration references. Light and dark appearances are both included.
 
 ## Install
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="sky" x2=".3" y2="1">
+      <stop stop-color="#54dfff"/>
+      <stop offset=".5" stop-color="#168aff"/>
+      <stop offset="1" stop-color="#2940d6"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#101e9a" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="paper">
+      <stop stop-color="#fff"/>
+      <stop offset=".68" stop-color="#f1f9ff"/>
+      <stop offset="1" stop-color="#b1d9ff"/>
+    </linearGradient>
+    <path id="page" d="M48 85Q48 80 53 79Q92 71 124 94V189Q96 168 53 176Q48 177 48 172Z"/>
+  </defs>
+  <rect x="2" y="2" width="252" height="252" rx="58" fill="url(#sky)" stroke="url(#edge)" stroke-width="4"/>
+  <path d="M4 104Q135 140 252 68V60Q252 4 196 4H60Q4 4 4 60Z" fill="#fff" opacity=".09"/>
+  <path d="M37 96V190Q85 182 128 201Q171 182 219 190V96" fill="none" stroke="#a2d9ff" stroke-width="7" stroke-linejoin="round"/>
+  <use href="#page" fill="url(#paper)"/>
+  <use href="#page" transform="translate(256) scale(-1 1)" fill="url(#paper)"/>
+  <path d="M171 94Q176 120 197 122Q176 126 171 152Q167 126 146 122Q167 119 171 94Z" fill="#2185fa"/>
+  <path d="M102 33Q105 52 121 55Q105 58 102 77Q99 58 83 55Q99 52 102 33Z" fill="white"/>
+</svg>
