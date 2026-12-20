@@ -24,8 +24,8 @@ The theme’s palette, type, and shapes are CSS custom properties. Starlight’s
 | `--apple-background` | Page, header, and sidebar background |
 | `--apple-secondary-background` | Raised surfaces such as cards and note asides |
 | `--apple-code-background` | Code listings, declarations, and file trees |
-| `--apple-fill` | Selected sidebar rows and pressed controls |
-| `--apple-fill-secondary` | Hover states, search field, value chips |
+| `--apple-fill` | Selected navigation and pressed controls |
+| `--apple-fill-secondary` | Hover states, tab tracks, value chips |
 | `--apple-foreground` | Primary text |
 | `--apple-secondary-foreground` | Supporting text and metadata |
 | `--apple-tertiary-foreground` | Group headings, markers, and icons |
@@ -73,7 +73,22 @@ The theme picks a presentation from ordinary Starlight content:
 
 - **Guides and articles.** Any page. The first paragraph becomes the page’s introduction, set larger as on Apple’s article pages.
 - **References.** Pages built from [reference components](/starlight-theme-apple/reference/components/), which have their own compact hierarchy.
-- **Landing pages.** Pages using the `splash` template with a `hero`. The hero is centered with its image below. For wide screenshots, use `hero.image.html`, which is shown at up to 60rem wide.
+- **Landing pages.** Pages using the `splash` template with a `hero`. The default hero centers the headline and actions above the artwork.
+
+### Split heroes and screenshots
+
+For a layout like the [home page](/starlight-theme-apple/), give the outer element in `hero.image.html` the class `apple-split`. At 52rem and wider the artwork sits beside the copy. Narrow screens stack the artwork below the actions.
+
+```yaml
+template: splash
+hero:
+  title: Meet the editor
+  tagline: Write and preview Markdown side by side.
+  image:
+    html: '<img class="apple-split" src="/editor.webp" alt="Editor with live preview" />'
+```
+
+For a wide product screenshot, omit the hero image and place a [framed Figure](/starlight-theme-apple/examples/media/) first in the page body. Supply `darkSrc` to match the reader’s appearance.
 
 ## Code
 

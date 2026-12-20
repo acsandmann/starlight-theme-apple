@@ -29,7 +29,7 @@
 
 .sidebar-content {
   gap: 1.25rem;
-  padding: 1.125rem var(--sl-sidebar-pad-x) 2.5rem;
+  padding: 1.625rem var(--sl-sidebar-pad-x) 2.5rem;
 }
 
 .sidebar-content ul {
@@ -39,7 +39,7 @@
   overflow-wrap: break-word;
 }
 .sidebar-content .top-level > li + li {
-  margin-top: 1.25rem;
+  margin-top: 0.875rem;
 }
 .sidebar-content ul ul {
   margin-top: 0.125rem;
@@ -72,8 +72,8 @@
 
 /* Top-level groups read as quiet macOS navigator section headings. */
 .sidebar-content .top-level > li > details > summary {
-  color: var(--apple-secondary-foreground);
-  font-size: 0.75rem;
+  color: var(--apple-foreground);
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.012em;
 }
@@ -108,7 +108,7 @@
 }
 .sidebar-content a[aria-current="page"],
 .sidebar-content a[aria-current="page"]:is(:hover, :focus) {
-  background: color-mix(in srgb, var(--apple-link) 11%, transparent);
+  background: color-mix(in srgb, var(--apple-link) 9%, transparent);
   color: var(--apple-link);
   font-weight: 600;
 }

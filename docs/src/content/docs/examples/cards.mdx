@@ -5,12 +5,14 @@ pagefind: false
 
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components'
 
+Use cards to group related ideas. Choose a link card when the whole panel should open another page.
+
 ## Card
 
 A card rendered with the [`<Card>` component](https://starlight.astro.build/components/cards/).
 
-<Card title="Card title">
-  The content of the card that can use any other Markdown syntax.
+<Card title="Reading a guide">
+  Cards support **Markdown**, including lists, links, and inline code.
 </Card>
 
 ## Card grid
@@ -18,11 +20,11 @@ A card rendered with the [`<Card>` component](https://starlight.astro.build/comp
 Cards rendered with the [`<Card>` component](https://starlight.astro.build/components/cards/) wrapped with the [`<CardGrid>` component](https://starlight.astro.build/components/card-grids/).
 
 <CardGrid>
-  <Card title="Card title" icon="star">
-    The content of the card.
+  <Card title="Save a page" icon="star">
+    Bookmark a guide to return to the same section later.
   </Card>
-  <Card title="Card title" icon="moon">
-    The content of the card.
+  <Card title="Choose an appearance" icon="moon">
+    Switch between light, dark, and system settings.
   </Card>
 </CardGrid>
 
@@ -31,11 +33,11 @@ Cards rendered with the [`<Card>` component](https://starlight.astro.build/compo
 [Staggered](https://starlight.astro.build/components/card-grids/#stagger-cards) cards rendered with the [`<Card>` component](https://starlight.astro.build/components/cards/) wrapped with the [`<CardGrid>` component](https://starlight.astro.build/components/card-grids/).
 
 <CardGrid stagger>
-  <Card title="Card title" icon="star">
-    The content of the card.
+  <Card title="Save a page" icon="star">
+    Bookmark a guide to return to the same section later.
   </Card>
-  <Card title="Card title" icon="moon">
-    The content of the card.
+  <Card title="Choose an appearance" icon="moon">
+    Switch between light, dark, and system settings.
   </Card>
 </CardGrid>
 
@@ -44,9 +46,9 @@ Cards rendered with the [`<Card>` component](https://starlight.astro.build/compo
 A link card rendered with the [`<LinkCard>` component](https://starlight.astro.build/components/link-cards/).
 
 <LinkCard
-  title="Link title"
-  description="The description of the link."
-  href="#_"
+  title="Customize the theme"
+  description="Adjust colors, fonts, and panel corners."
+  href="/starlight-theme-apple/customization/"
 />
 
 ## Link card grid
@@ -54,6 +56,6 @@ A link card rendered with the [`<LinkCard>` component](https://starlight.astro.b
 Link cards rendered with the [`<LinkCard>` component](https://starlight.astro.build/components/link-cards/) wrapped with the [`<CardGrid>` component](https://starlight.astro.build/components/card-grids/).
 
 <CardGrid>
-  <LinkCard title="Link title" href="#_" />
-  <LinkCard title="Link title" href="#_" />
+  <LinkCard title="Getting started" href="/starlight-theme-apple/getting-started/" />
+  <LinkCard title="Configuration" href="/starlight-theme-apple/configuration/" />
 </CardGrid>

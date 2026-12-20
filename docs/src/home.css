@@ -43,26 +43,8 @@
   filter: drop-shadow(0 1rem 1rem rgb(0 60 170 / 24%));
 }
 @media (min-width: 52rem) {
-  .hero:has(.book-art) {
-    grid-template-columns: 1.35fr 1fr;
-    gap: 0;
-    padding-block: 1rem;
-  }
   .hero > .hero-html:has(.book-art) {
     order: 1;
     width: 100%;
-  }
-  .hero:has(.book-art) :is(.stack, .copy) {
-    align-items: start;
-    text-align: start;
-  }
-  .hero:has(.book-art) .actions {
-    justify-content: start;
-  }
-  .hero:has(.book-art) h1 {
-    font-size: clamp(2.75rem, 5vw, 3.5rem);
-  }
-  .hero:has(.book-art) .tagline {
-    font-size: 1.3125rem;
   }
 }

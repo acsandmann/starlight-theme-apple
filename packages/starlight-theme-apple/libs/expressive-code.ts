@@ -125,7 +125,7 @@ function xcodeTheme(name: string, type: "light" | "dark", p: Palette) {
 export const xcodeLight = xcodeTheme("apple-xcode-light", "light", {
   background: "#f5f5f7",
   foreground: "#1d1d1f",
-  comment: "#6c7684",
+  comment: "#596475",
   keyword: "#9e257c",
   string: "#b83227",
   number: "#2454c4",
@@ -137,9 +137,9 @@ export const xcodeLight = xcodeTheme("apple-xcode-light", "light", {
 });
 
 export const xcodeDark = xcodeTheme("apple-xcode-dark", "dark", {
-  background: "#2c2c2e",
+  background: "#111114",
   foreground: "#f5f5f7",
-  comment: "#7d8590",
+  comment: "#929baa",
   keyword: "#f281b4",
   string: "#f08c7a",
   number: "#d8c77a",
@@ -160,10 +160,10 @@ const styleOverrides = {
   borderColor: "var(--apple-hairline)",
   codeBackground: "var(--apple-code-background)",
   codeFontFamily: "var(--apple-font-mono)",
-  codeFontSize: "0.84375rem",
+  codeFontSize: "var(--sl-text-code)",
   codeLineHeight: "1.65",
   codePaddingBlock: "0.9375rem",
-  codePaddingInline: "1.125rem",
+  codePaddingInline: "clamp(0.75rem, 2vw, 1.25rem)",
   uiFontFamily: "var(--apple-font-sans)",
   uiFontSize: "0.8125rem",
   focusBorder: "var(--apple-link)",
@@ -183,12 +183,10 @@ const styleOverrides = {
     shadowColor: "transparent",
     frameBoxShadowCssValue: "none",
     editorBackground: "var(--apple-code-background)",
-    editorTabBarBackground:
-      "color-mix(in srgb, var(--apple-fill-secondary) 70%, var(--apple-code-background))",
+    editorTabBarBackground: "var(--apple-fill-secondary)",
     editorTabBarBorderColor: "transparent",
     editorTabBarBorderBottomColor: "var(--apple-hairline)",
-    editorActiveTabBackground:
-      "color-mix(in srgb, var(--apple-fill-secondary) 70%, var(--apple-code-background))",
+    editorActiveTabBackground: "transparent",
     editorActiveTabForeground: "var(--apple-secondary-foreground)",
     editorActiveTabBorderColor: "transparent",
     editorActiveTabIndicatorHeight: "0px",
@@ -197,8 +195,7 @@ const styleOverrides = {
     editorTabBorderRadius: "0px",
     editorTabsMarginInlineStart: "0.375rem",
     terminalBackground: "var(--apple-code-background)",
-    terminalTitlebarBackground:
-      "color-mix(in srgb, var(--apple-fill-secondary) 70%, var(--apple-code-background))",
+    terminalTitlebarBackground: "var(--apple-fill-secondary)",
     terminalTitlebarForeground: "var(--apple-secondary-foreground)",
     terminalTitlebarBorderBottomColor: "var(--apple-hairline)",
     terminalTitlebarDotsForeground: "var(--apple-tertiary-foreground)",
@@ -211,7 +208,7 @@ const styleOverrides = {
     inlineButtonBackgroundHoverOrFocusOpacity: "1",
     inlineButtonBackgroundActiveOpacity: "1",
     tooltipSuccessBackground: "var(--apple-success)",
-    tooltipSuccessForeground: "#fff",
+    tooltipSuccessForeground: "var(--apple-background)",
   },
 };
 

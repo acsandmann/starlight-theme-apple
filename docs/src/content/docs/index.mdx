@@ -6,9 +6,9 @@ editUrl: false
 lastUpdated: false
 hero:
   title: Documentation that feels native.
-  tagline: Bring the look of Apple’s developer documentation to your Starlight site with one plugin.
+  tagline: An Apple-inspired theme for Starlight guides, tutorials, and API references.
   image:
-    html: '<div class="book-art" aria-hidden="true"></div>'
+    html: '<div class="apple-split book-art" aria-hidden="true"></div>'
   actions:
     - text: Get started
       link: /starlight-theme-apple/getting-started/
@@ -21,16 +21,16 @@ hero:
 
 import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
 
-```js title="astro.config.mjs" ins={2,6}
-import starlight from "@astrojs/starlight";
-import starlightThemeApple from "starlight-theme-apple";
+import { Figure } from "starlight-theme-apple/components";
+import light from "../../assets/reference-light.webp";
+import dark from "../../assets/reference-dark.webp";
 
-export default {
-  integrations: [
-    starlight({ title: "My Docs", plugins: [starlightThemeApple()] }),
-  ],
-};
-```
+<Figure
+  src={light}
+  darkSrc={dark}
+  alt="Configuration reference with a declaration, navigation options, and a table of contents."
+  framed
+/>
 
 ## Designed for reading
 
@@ -50,6 +50,21 @@ Keep Starlight’s search, navigation, and translations. Write your guides in Ma
     Choose a light or dark appearance, or follow the system as it changes throughout the day.
   </Card>
 </CardGrid>
+
+## Add the theme
+
+After [installing the package](/starlight-theme-apple/getting-started/), register the plugin in your Starlight configuration.
+
+```js title="astro.config.mjs" ins={2,6}
+import starlight from "@astrojs/starlight";
+import starlightThemeApple from "starlight-theme-apple";
+
+export default {
+  integrations: [
+    starlight({ title: "My Docs", plugins: [starlightThemeApple()] }),
+  ],
+};
+```
 
 ## Explore
 

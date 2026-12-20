@@ -81,8 +81,8 @@
   color: var(--apple-foreground);
 }
 .apple-header__nav .apple-nav-link[aria-current] {
-  background: var(--apple-fill-secondary);
-  color: var(--apple-link);
+  background: var(--apple-fill);
+  color: var(--apple-foreground);
   font-weight: 500;
 }
 
@@ -149,7 +149,7 @@
   background: var(--apple-fill-secondary);
 }
 .apple-appearance button[aria-pressed="true"] {
-  background: var(--apple-background);
+  background: var(--apple-surface-elevated);
   color: var(--apple-link);
   box-shadow: var(--sl-shadow-sm);
 }
@@ -258,14 +258,11 @@ starlight-menu-button[aria-expanded="true"] button {
   :root[data-has-sidebar] .apple-header__action {
     display: none;
   }
-  .apple-header__nav ul {
-    gap: 1rem;
-  }
   .apple-header__end {
     gap: 0.5rem;
   }
-  .site-title {
-    font-size: 1.0625rem;
+  :root:not([data-has-sidebar]) .site-title {
+    font-size: 0.9375rem;
   }
 }
 

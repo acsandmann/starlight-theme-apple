@@ -20,17 +20,17 @@ To test the actual distributable in the sibling Rift docs checkout without chang
 
 ```sh
 cd packages/starlight-theme-apple
-bun pm pack --destination /tmp
-cd ../../../rift-docs
 theme_stage=$(mktemp -d)
-tar -xzf /tmp/starlight-theme-apple-0.8.0.tgz -C "$theme_stage"
+bun pm pack --destination "$theme_stage"
+cd ../../../rift-docs
+tar -xzf "$theme_stage"/starlight-theme-apple-*.tgz -C "$theme_stage"
 mv node_modules/starlight-theme-apple "$theme_stage/previous"
 mv "$theme_stage/package" node_modules/starlight-theme-apple
 bun run check:docs
-bun run build:site
+bun run build:site --force
 ```
 
-These commands assume the consumer’s dependencies are already installed (for a fresh checkout, install them from the pre-migration revision first). Restart the consumer's dev server after installing a new tarball. This checks the package exports and included files as well as the source.
+These commands assume the consumer’s dependencies are already installed (for a fresh checkout, install them from the pre-migration revision first). The forced build refreshes cached Markdown that may still reference an earlier Expressive Code stylesheet. Restart the consumer's dev server after installing a new tarball. This checks the package exports and included files as well as the source.
 
 ## License
 

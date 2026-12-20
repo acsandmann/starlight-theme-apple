@@ -1,7 +1,7 @@
 /* Search field in the navigation bar. */
 @media (min-width: 50rem) {
   site-search > button[data-open-modal] {
-    width: clamp(9rem, 40vw - 10rem, 30rem);
+    width: clamp(7rem, 45vw - 15rem, 30rem);
     min-height: 2rem;
     padding-inline: 0.625rem 0.375rem;
     border: 1px solid var(--apple-hairline);
@@ -13,7 +13,6 @@
   site-search > button[data-open-modal]:hover {
     border-color: var(--apple-hairline-strong);
     background: var(--apple-fill);
-    color: var(--apple-secondary-foreground);
   }
 }
 site-search > button[data-open-modal] {

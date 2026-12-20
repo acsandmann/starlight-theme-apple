@@ -4,17 +4,22 @@ description: Images, screenshots, and captions.
 ---
 
 import { Figure } from "starlight-theme-apple/components";
-import hero from "../../../assets/hero.webp";
+import light from "../../../assets/reference-light.webp";
+import dark from "../../../assets/reference-dark.webp";
 
-Images in Markdown stay unobtrusive: they fill the column with slightly rounded corners and no frame.
+Use `<Figure framed>` for screenshots. Switch the site appearance to see the matching version of the reference page.
 
-![Starlight Theme Apple illustration](../../../assets/hero.webp)
+<Figure
+  src={light}
+  darkSrc={dark}
+  alt="Configuration reference with a declaration, navigation options, and a table of contents."
+  caption="The configuration reference in the selected appearance."
+  framed
+/>
 
-## Framed screenshots
+## Light and dark variants
 
-Use `<Figure framed>` for screenshots of an app or desktop. It adds a hairline, rounded corners, a soft shadow, and an optional caption.
-
-<Figure src={hero} alt="Starlight Theme Apple illustration" caption="A framed figure with a caption." framed />
+Pass `darkSrc` for the dark appearance. Both images share the same alternative text and caption, so choose screenshots that convey the same information.
 
 ```mdx
 import { Figure } from "starlight-theme-apple/components";
@@ -24,9 +29,11 @@ import screenshotDark from "../../assets/screenshot-dark.png";
 <Figure src={screenshot} darkSrc={screenshotDark} alt="The app’s main window" caption="The main window." framed />
 ```
 
-## Light and dark variants
+## Markdown images
 
-Pass `darkSrc` to show a different image in the dark appearance. Both images use Starlight’s appearance classes, so the switch needs no JavaScript.
+An ordinary Markdown image has slightly rounded corners and no frame.
+
+![Gold Starlight emblem](../../../assets/hero.webp)
 
 ## Without MDX
 
