@@ -10,12 +10,6 @@ main:has(.apple-landing) .sl-container {
 .apple-controls .sl-link-button {
   margin: 0;
 }
-.apple-controls
-  :is(button, a:not(.sl-link-button)) {
-  min-block-size: 32px;
-  min-inline-size: 32px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .apple-controls
     :is(button:enabled, a:not(.sl-link-button)):active {

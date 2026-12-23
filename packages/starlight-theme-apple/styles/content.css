@@ -105,12 +105,12 @@
 .sl-markdown-content :is(h2, h3, h4, h5, h6):not(:where(.not-content *)) {
   color: var(--apple-foreground);
   font-weight: 600;
-  text-wrap: balance;
 }
 .sl-markdown-content
   :is(h2, .sl-heading-wrapper.level-h2):not(:where(.not-content *)) {
   line-height: 1.18;
   letter-spacing: -0.027em;
+  text-wrap: balance;
 }
 .sl-markdown-content
   :is(h3, .sl-heading-wrapper.level-h3):not(:where(.not-content *)) {
@@ -187,18 +187,6 @@
 
 .sl-markdown-content {
   color: var(--sl-color-gray-2);
-}
-
-.sl-markdown-content :is(p, li):not(:where(.not-content *)) {
-  text-wrap: pretty;
-}
-
-.sl-markdown-content :is(td, th):not(:where(.not-content *)) {
-  font-variant-numeric: tabular-nums;
-}
-
-.sl-markdown-content :is(code, kbd):not(:where(.not-content *)) {
-  font-variant-numeric: slashed-zero;
 }
 
 .sl-markdown-content a:not(:where(.not-content *)) {

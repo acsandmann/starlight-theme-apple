@@ -12,13 +12,13 @@
   scrollbar-color: var(--apple-hairline-strong) transparent;
 }
 
-/* Reserve space for the always-visible copy control on untitled snippets. */
-.expressive-code .frame:not(.has-title):has(.copy) pre {
+/* Reserve space for the always-visible copy control on landing page snippets. */
+.apple-landing .expressive-code pre {
   padding-inline-end: 3.5rem;
 }
-.expressive-code .frame .copy button {
+.apple-landing .expressive-code .copy button {
   opacity: 0.92;
 }
-.expressive-code .frame .copy button:is(:hover, :focus-visible) {
+.apple-landing .expressive-code .copy button:is(:hover, :focus-visible) {
   opacity: 1;
 }
