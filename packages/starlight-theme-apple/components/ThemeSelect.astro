@@ -1,66 +1,81 @@
 ---
 import { Icon } from "@astrojs/starlight/components";
 
-const choices = [
-  { value: "light", label: Astro.locals.t("themeSelect.light") },
-  { value: "auto", label: Astro.locals.t("themeSelect.auto") },
-  { value: "dark", label: Astro.locals.t("themeSelect.dark") },
-] as const;
+const { t } = Astro.locals;
 ---
 
-<div
+<button
+  type="button"
   class="apple-appearance"
-  role="group"
-  aria-label={Astro.locals.t("themeSelect.accessibleLabel")}
+  data-mode="auto"
+  data-label={t("themeSelect.accessibleLabel")}
+  data-light={t("themeSelect.light")}
+  data-dark={t("themeSelect.dark")}
+  data-auto={t("themeSelect.auto")}
+  aria-label={t("themeSelect.accessibleLabel")}
 >
-  {
-    choices.map(({ value, label }) => (
-      <button
-        type="button"
-        data-appearance={value}
-        aria-label={label}
-        title={label}
-      >
-        {value === "auto" ? (
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2v16a8 8 0 0 1 0-16Z" />
-          </svg>
-        ) : (
-          <Icon name={value === "light" ? "sun" : "moon"} />
-        )}
-      </button>
-    ))
-  }
-</div>
+  <svg
+    class="auto"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <path
+      d="M12 2v2M5 5l1.5 1.5M2 12h2M5 19l1.5-1.5M12 20v2M19 19l-1.5-1.5M20 12h2M19 5l-1.5 1.5M12 7a5 5 0 1 0 5 5 5 5 0 0 1-5-5Z"
+    ></path>
+  </svg>
+  <Icon name="sun" class="light" />
+  <Icon name="moon" class="dark" />
+</button>
 
 <script>
   const media = matchMedia("(prefers-color-scheme: light)");
   const key = "starlight-theme";
+  const next = { auto: "light", light: "dark", dark: "auto" } as const;
+
+  function preference() {
+    const saved = localStorage.getItem(key);
+    return saved === "light" || saved === "dark" ? saved : "auto";
+  }
+
+  function resolveTheme(mode: keyof typeof next) {
+    return mode === "auto" ? (media.matches ? "light" : "dark") : mode;
+  }
 
   function syncAppearance() {
-    const preference = localStorage.getItem(key) || "auto";
-    document.documentElement.dataset.theme =
-      preference === "auto" ? (media.matches ? "light" : "dark") : preference;
-    // Starlight renders separate pickers in the header and mobile menu.
+    const mode = preference();
+    document.documentElement.dataset.theme = resolveTheme(mode);
     document
-      .querySelectorAll<HTMLButtonElement>(".apple-appearance button")
+      .querySelectorAll<HTMLButtonElement>(".apple-appearance")
       .forEach((button) => {
-        button.setAttribute(
-          "aria-pressed",
-          String(button.dataset.appearance === preference)
-        );
+        const data = button.dataset;
+        data.mode = mode;
+        button.title = `${data.label}: ${data[mode]} → ${data[next[mode]]}`;
+        button.setAttribute("aria-label", button.title);
       });
   }
 
   document.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) return;
-    const choice = event.target.closest<HTMLButtonElement>(
-      ".apple-appearance button"
-    )?.dataset.appearance;
-    if (!choice) return;
-    if (choice === "auto") localStorage.removeItem(key);
-    else localStorage.setItem(key, choice);
-    syncAppearance();
+    if (
+      !(event.target instanceof Element) ||
+      !event.target.closest(".apple-appearance")
+    )
+      return;
+    const mode = next[preference()];
+    if (mode === "auto") localStorage.removeItem(key);
+    else localStorage.setItem(key, mode);
+    if (
+      document.startViewTransition &&
+      document.documentElement.dataset.theme !== resolveTheme(mode) &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      document.startViewTransition(syncAppearance);
+    } else {
+      syncAppearance();
+    }
   });
   media.addEventListener("change", syncAppearance);
   document.addEventListener("astro:page-load", syncAppearance);
